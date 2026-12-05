@@ -11,5 +11,6 @@
     <Compile Include="../../Native/*.cs" Link="Native/%(Filename)%(Extension)" />
     <Compile Include="../../Services/*.cs" Link="Services/%(Filename)%(Extension)" />
     <Compile Include="../../Models/ProcessRow.cs" Link="Models/ProcessRow.cs" />
+    <Compile Include="../../Models/ProcessDisplayRow.cs" Link="Models/ProcessDisplayRow.cs" />
   </ItemGroup>
 </Project>

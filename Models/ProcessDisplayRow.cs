@@ -25,13 +25,32 @@ public sealed class ProcessDisplayRow : INotifyPropertyChanged
     public void Update(string name, string? path, DateTime? startTimeUtc, ulong local, ulong shared)
     {
         bool identityChanged = ExePath != path || StartTimeUtc != startTimeUtc;
-        Name = name; ExePath = path; StartTimeUtc = startTimeUtc; LocalBytes = local; NonLocalBytes = shared;
-        if (identityChanged) Icon = null;
-        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(null));
+        ExePath = path; StartTimeUtc = startTimeUtc;
+        if (Name != name)
+        {
+            Name = name;
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Name)));
+        }
+        if (LocalBytes != local)
+        {
+            LocalBytes = local;
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(DedicatedText)));
+        }
+        if (NonLocalBytes != shared)
+        {
+            NonLocalBytes = shared;
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(SharedText)));
+        }
+        if (identityChanged && Icon != null)
+        {
+            Icon = null;
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Icon)));
+        }
     }
 
     public void SetIcon(ImageSource icon)
     {
+        if (ReferenceEquals(Icon, icon)) return;
         Icon = icon;
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Icon)));
     }

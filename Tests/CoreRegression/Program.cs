@@ -52,6 +52,31 @@ Test("NVML growing process list retries", () =>
     var actual = Nvml.GetRunningProcesses(Growing, IntPtr.Zero);
     Check(calls == 3 && actual.Length == 1 && actual[0].Pid == 42, "resized native list corrupted");
 });
+Test("unchanged process snapshots do not invalidate the entire row", () =>
+{
+    var row = new ProcessDisplayRow { Pid = 42 };
+    var start = DateTime.UnixEpoch;
+    var icon = new Microsoft.UI.Xaml.Media.ImageSource();
+    row.Update("fixture", @"C:\fixture.exe", start, 100, 200);
+    row.SetIcon(icon);
+    var changes = new List<string?>();
+    row.PropertyChanged += (_, e) => changes.Add(e.PropertyName);
+    row.Update("fixture", @"C:\fixture.exe", start, 100, 200);
+    row.SetIcon(icon);
+    Check(changes.Count == 0, "unchanged values triggered UI updates");
+    row.Update("fixture", @"C:\fixture.exe", start, 120, 200);
+    Check(changes.Count == 1 && changes[0] == nameof(ProcessDisplayRow.DedicatedText), "dedicated memory change invalidated unrelated cells");
+});
+Test("reused process identity invalidates its old icon", () =>
+{
+    var row = new ProcessDisplayRow { Pid = 42 };
+    row.Update("old", @"C:\old.exe", DateTime.UnixEpoch, 100, 200);
+    row.SetIcon(new Microsoft.UI.Xaml.Media.ImageSource());
+    var changes = new List<string?>();
+    row.PropertyChanged += (_, e) => changes.Add(e.PropertyName);
+    row.Update("new", @"C:\new.exe", DateTime.UnixEpoch.AddSeconds(1), 100, 200);
+    Check(row.Icon == null && changes.Contains(nameof(ProcessDisplayRow.Icon)) && changes.Contains(nameof(ProcessDisplayRow.Name)), "reused PID retained old presentation");
+});
 if (args.Contains("--live"))
 {
 Test("live adapters have separate GPU totals", () =>

@@ -21,7 +21,7 @@ NVIDIAの総専用メモリはNVML、その他のGPUの総使用量と共有メ�
 
 ## ビルド
 
-.NET 11 SDKとWindows SDKが必要です。管理者権限は不要です。Windows App SDK 2.6.5の実行ファイルを同梱する、x64向けポータブルフォルダーを生成します。
+.NET 11 SDKとWindows SDKが必要です。管理者権限は不要です。Windows App SDK 2.7.0の実行ファイルを同梱する、x64向けポータブルフォルダーを生成します。
 
 ```powershell
 # .NETランタイム同梱版 → publish/
@@ -50,4 +50,4 @@ NVIDIAの総専用メモリはNVML、その他のGPUの総使用量と共有メ�
 
 依存パッケージのバージョンを`packages.lock.json`で固定し、既知のNuGet脆弱性を復元時のエラーにします。GitHub ActionsでテストとRelease発行を行い、Dependabotで更新を確認します。NVMLはSystem32またはNVIDIAの標準インストール先から読み込みます。
 
-メンテナンスの詳細は[記録](docs/MAINTENANCE_2026-11-15.md)を参照してください。
+メンテナンスの詳細は[記録](docs/MAINTENANCE_2026-12-05.md)を参照してください。

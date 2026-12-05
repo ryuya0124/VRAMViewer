@@ -54,14 +54,15 @@ namespace VramMonitor.Native
             {
                 // Use only driver installation locations; never CWD or PATH.
                 string sys32Path = Path.Combine(Environment.SystemDirectory, "nvml.dll");
-                if (NativeLibrary.TryLoad(sys32Path, out IntPtr handle))
+                const DllImportSearchPath safeSearch = DllImportSearchPath.System32 | DllImportSearchPath.UseDllDirectoryForDependencies;
+                if (NativeLibrary.TryLoad(sys32Path, assembly, safeSearch, out IntPtr handle))
                     return handle;
 
                 // 2. NVSMI フォルダ (標準インストール先)
                 string nvsmiPath = Path.Combine(
                     Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),
                     "NVIDIA Corporation", "NVSMI", "nvml.dll");
-                if (File.Exists(nvsmiPath) && NativeLibrary.TryLoad(nvsmiPath, out handle))
+                if (File.Exists(nvsmiPath) && NativeLibrary.TryLoad(nvsmiPath, assembly, safeSearch, out handle))
                     return handle;
 
                 // Returning zero would re-enable the unsafe default DLL search.
